@@ -1,6 +1,6 @@
 # Monitorización IoT con BBC micro:bit (Nodo Edge)
 
-Este directorio contiene los recursos correspondientes a la práctica **UT2 - Tecnologías Habilitadoras Digitales (THD)** del proyecto `digitalizacion-daw2-monitor`. Incluye el firmware compilado para la placa BBC micro:bit (`main.hex`), los modelos 3D para su protección física (`carcasa_base.stl` y `carcasa_tapa.stl`) y la documentación técnica de funcionamiento.
+Este directorio contiene los recursos correspondientes a la práctica **UT2 - Tecnologías Habilitadoras Digitales (THD)** del proyecto `digitalizacion-daw2-monitor`. Incluye el firmware compilado para la placa BBC micro:bit (`.hex`), los modelos 3D para su protección física (`.stl`) y la documentación técnica de funcionamiento.
 
 ---
 
@@ -12,7 +12,7 @@ En esta arquitectura IoT, la placa **BBC micro:bit** opera como un nodo de **Edg
    La placa realiza lecturas periódicas de sus sensores integrados (temperatura del procesador, nivel de luz ambiental mediante la matriz LED y aceleración en los ejes $X, Y, Z$).
 2. **Filtrado y Preprocesamiento Local:**
    * **Reducción de ruido:** Se toman muestras en intervalos controlados para estabilizar las lecturas y evitar falsos positivos por picos puntuales.
-   * **Evaluación de umbrales (Toma de decisiones en el borde):** El algoritmo compara los valores medidos frente a umbrales críticos predefinidos (por ejemplo, temperatura $> 30^\circ\text{C}$ o detección de movimiento/vibración brusca). Si se supera un límite, el nodo cambia su estado interno a modo alerta y ofrece retroalimentación visual inmediata en su matriz LED de $5 \times 5$.
+   * **Evaluación de umbrales (Toma de decisiones en el borde):** El algoritmo compara los valores medidos frente a umbrales críticos predefinidos. Si se supera un límite, el nodo cambia su estado interno a modo alerta y ofrece retroalimentación visual inmediata en su matriz LED de $5 \times 5$.
 3. **Serialización y Transmisión:**
    Una vez procesada y resumida la información, la micro:bit construye una trama ligera en formato **JSON** y la transmite hacia la pasarela (*Gateway* / PC) a través de la interfaz de comunicación configurada (Puerto Serie UART sobre USB / Bluetooth Low Energy).
 
@@ -52,13 +52,7 @@ Para garantizar la interoperabilidad con el sistema receptor (script colector en
 
 ### Ejemplo de trama emitida
 ```json
-{
-  "device_id": "microbit-daw2-01",
-  "temp": 23,
-  "light": 145,
-  "accel": 1024,
-  "status": "OK"
-}
+{"temp": 23, "luz": 115, "acc": 1024, "alert": 0}
 ```
 
 ### Diccionario de datos
@@ -75,7 +69,7 @@ Para garantizar la interoperabilidad con el sistema receptor (script colector en
 
 ## 4. Estructura de Archivos de la Carpeta
 
-* `main.hex`: Archivo binario compilado listo para flashear directamente en la memoria flash de la BBC micro:bit.
-* `carcasa_base.stl`: Modelo 3D de la base inferior del encapsulado protector.
-* `carcasa_tapa.stl`: Modelo 3D de la cubierta superior con acceso a botones y matriz LED.
+* `.hex`: Archivo binario compilado listo para flashear directamente en la memoria flash de la BBC micro:bit.
+* `.stl`: Modelo 3D de la base inferior del encapsulado protector.
+* `.stl`: Modelo 3D de la cubierta superior con acceso a botones y matriz LED.
 * `README.md`: Documentación técnica del nodo Edge.
