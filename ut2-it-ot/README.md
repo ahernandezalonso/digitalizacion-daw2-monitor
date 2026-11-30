@@ -62,7 +62,7 @@ Para garantizar la interoperabilidad con el sistema receptor (script colector en
 | `temp` | `Number` | Grados Celsius ($^\circ\text{C}$) | Temperatura ambiente estimada por el sensor térmico de la placa. |
 | `luz` | `Number` | $0 - 255$ | Nivel de luminosidad ambiental captado por los diodos de la matriz LED. |
 | `accel` | `Number` | Miligravedades ($\text{mg}$) | Magnitud de fuerza/vibración detectada por el acelerómetro integrado. |
-| `status` | `String` | `"OK"` \| `"ALERTA"` | Resultado de la evaluación lógica realizada en el *Edge* según los umbrales configurados. |
+| `alert` | `String` | `"OK (0)"` \| `"ALERTA (1)"` | Resultado de la evaluación lógica realizada en el *Edge* según los umbrales configurados. |
 
 ---
 
