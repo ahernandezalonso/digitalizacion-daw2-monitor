@@ -59,9 +59,8 @@ Para garantizar la interoperabilidad con el sistema receptor (script colector en
 
 | Clave | Tipo de dato | Unidad / Valores | Descripción |
 | :--- | :--- | :--- | :--- |
-| `device_id` | `String` | Texto | Identificador único asignado al nodo sensor micro:bit. |
 | `temp` | `Number` | Grados Celsius ($^\circ\text{C}$) | Temperatura ambiente estimada por el sensor térmico de la placa. |
-| `light` | `Number` | $0 - 255$ | Nivel de luminosidad ambiental captado por los diodos de la matriz LED. |
+| `luz` | `Number` | $0 - 255$ | Nivel de luminosidad ambiental captado por los diodos de la matriz LED. |
 | `accel` | `Number` | Miligravedades ($\text{mg}$) | Magnitud de fuerza/vibración detectada por el acelerómetro integrado. |
 | `status` | `String` | `"OK"` \| `"ALERTA"` | Resultado de la evaluación lógica realizada en el *Edge* según los umbrales configurados. |
 
