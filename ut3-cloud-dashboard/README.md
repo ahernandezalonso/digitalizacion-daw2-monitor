@@ -1,10 +1,27 @@
-1. Selección del modelo cloud
+## 1. Selección del modelo cloud
 
-Para nuestro proyecto de monitorización ambiental y física en un CPD (temperatura crítica > 25 °C, aceleración/impacto > 1500 mg y nivel de luz), seleccionamos el modelo de servicio BaaS/PaaS (Supabase) frente a un servidor virtual IaaS/VPS, ya que nos proporciona base de datos gestionada, API REST (/rest/v1/telemetria) y acceso en tiempo real sin dedicar tiempo a administrar el sistema operativo ni la infraestructura base.
+Para nuestro proyecto de monitorización ambiental y física en un **CPD** (temperatura crítica `> 25 °C`, aceleración/impacto `> 1500 mg` y nivel de luz), seleccionamos el modelo de servicio **BaaS/PaaS (Supabase)** frente a un servidor virtual **IaaS/VPS**, ya que nos proporciona:
 
-En cuanto al modelo de despliegue, recomendamos una nube híbrida: la actuación local inmediata y el control en planta siguen funcionando aunque haya problemas de red externa, mientras que la nube pública (Supabase) aporta almacenamiento histórico, escalabilidad y supervisión remota (utilizada de forma directa en este prototipo de práctica para agilizar el despliegue).
+- Base de datos gestionada (**PostgreSQL**).
+- **API REST** automática (`/rest/v1/telemetria`).
+- Acceso en **tiempo real** sin dedicar tiempo a administrar el sistema operativo ni la infraestructura base.
 
-2. Mapa de capas
+En cuanto al modelo de despliegue, recomendamos una **nube híbrida**: la actuación local inmediata y el control en planta siguen funcionando aunque haya problemas de red externa, mientras que la **nube pública (Supabase)** aporta almacenamiento histórico, escalabilidad y supervisión remota *(utilizada de forma directa en este prototipo de práctica para agilizar el despliegue)*.
+
+---
+
+## 2. Mapa de capas del prototipo
+
+| Capa | Dispositivo | Función principal |
+| :--- | :--- | :--- |
+| **Mist** | Sensores y actuadores | Captura de variables físicas (`temp`, `lux`, `acc Z`) y actuación física (matriz LED, altavoz y Pin P0). |
+| **Edge** | BBC Micro:bit v2 (MakeCode) | Muestreo cada `2000 ms`, evaluación local (`> 25 °C` o `> 1500 mg`), actuación inmediata y envío de JSON por serie (`115200 baudios`). |
+| **Fog** | PC con App Web | Lectura por **Web Serial**, validación del JSON (`app.js`), gráfica en tiempo real (**Chart.js**) y envío por `HTTP POST` a `/rest/v1/telemetria`. |
+| **Cloud** | Supabase | API REST, persistencia en **PostgreSQL** y marca de tiempo `created_at` en servidor. |
+
+### Diagrama de arquitectura
+
+```text
 [ CAPA MIST ]  Sensores (temp, lux, acc Z) & Actuadores (LED, altavoz, Pin P0)
       │  lecturas / señales físicas
       ▼
