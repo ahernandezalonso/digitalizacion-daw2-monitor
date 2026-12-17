@@ -33,10 +33,13 @@ En cuanto al modelo de despliegue, recomendamos una **nube híbrida**: la actuac
       ▼
 [ CAPA CLOUD ] Supabase (API REST + PostgreSQL + timestamp created_at)
                Funciones: Almacenamiento | Intercambio de información | Ejecución de aplicaciones
+```
+
+---
 
 ## 3. API REST y esquema de base de datos (Supabase)
 
-La persistencia de las tramas de telemetría de nuestro **CPD** se realiza en la tabla `public.telemetria` de **Supabase** (PostgreSQL) mediante peticiones **HTTP POST** al endpoint `/rest/v1/telemetria`[cite: 10].
+La persistencia de las tramas de telemetría de nuestro **CPD** se realiza en la tabla `public.telemetria` de **Supabase** (PostgreSQL) mediante peticiones **HTTP POST** al endpoint `/rest/v1/telemetria`.
 
 ### Esquema de la tabla `public.telemetria`
 
@@ -65,3 +68,4 @@ Ejemplo de cuerpo JSON enviado desde la aplicación web:
   "acc": 1024,
   "alert": 0
 }
+```
