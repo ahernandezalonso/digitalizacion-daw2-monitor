@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor CPD · UT3 Sistemas cloud</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js 4 (copia local, licencia MIT): funciona aunque la red del aula bloquee los CDN -->
+  <script src="lib/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Monitor ambiental del CPD</h1>
+    <p id="empresa">CPD: <strong>(edita config.js)</strong> · Pareja: <strong>--</strong></p>
+    <p>Umbrales: temperatura crítica &gt; 25 °C · impacto &gt; 1500 mg · luz 0-255</p>
+  </header>
+
+  <section class="controles">
+    <button id="btnConectar">🔌 Conectar Micro:bit</button>
+    <button id="btnSimular" class="secundario">🧪 Modo simulación</button>
+    <button id="btnDesconectar" class="secundario" disabled>⏹ Detener</button>
+    <span id="estado" class="estado">Desconectado</span>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><span class="etiqueta">Temperatura</span><span id="kpiTemp" class="valor">--</span><span class="unidad">°C</span></div>
+    <div class="kpi"><span class="etiqueta">Nivel de luz</span><span id="kpiLux" class="valor">--</span><span class="unidad">0-255</span></div>
+    <div class="kpi"><span class="etiqueta">Aceleración Z</span><span id="kpiAcc" class="valor">--</span><span class="unidad">mg</span></div>
+    <div class="kpi" id="kpiAlertaCaja"><span class="etiqueta">Alerta</span><span id="kpiAlert" class="valor">--</span><span class="unidad">0/1</span></div>
+  </section>
+
+  <section class="grafica">
+    <canvas id="grafica"></canvas>
+  </section>
+
+  <section class="nube">
+    <h2>Envío a la nube</h2>
+    <p>Enviados: <strong id="cntOk">0</strong> · Errores: <strong id="cntError">0</strong></p>
+    <pre id="log"></pre>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
