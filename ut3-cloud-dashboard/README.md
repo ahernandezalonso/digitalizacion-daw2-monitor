@@ -91,29 +91,3 @@ El cuerpo enviado por `fetch` es:
   "alert": 0
 }
 ```
-
-## Puesta en marcha
-
-1. Copia `config.example.js` como **`config.js`** y sustituye `TU_CLAVE_PUBLICA` por tu **clave pública** (publishable `sb_publishable_...` o la antigua `anon`). **Nunca** uses la clave secreta (`service_role` / `secret`). `config.js` está en `.gitignore`.
-2. Abre la carpeta en VS Code y lanza **Live Server**. Web Serial requiere `localhost` o HTTPS y **Chrome/Edge de escritorio** (no funciona en Firefox, Safari ni móvil).
-3. Pulsa **🧪 Modo simulación**: aparecen tramas cada 2 s, el KPI de alerta se activa cuando `temp > 25` o `acc > 1500`, y la gráfica muestra temperatura (eje izquierdo) y luz (eje derecho, 0-255), conservando los últimos 30 puntos.
-4. Si no hay `config.js`, la simulación sigue funcionando pero no envía nada: la gráfica y los KPIs se actualizan y el log lo indica.
-5. Para la placa real, cierra primero el monitor serie de MakeCode (el puerto solo puede abrirlo un programa) y pulsa **🔌 Conectar Micro:bit**.
-
-## Comprobación e incidencias
-
-- El contador **Enviados** debe subir y en Supabase (**Table Editor › telemetria**) deben aparecer filas ordenadas por `created_at` descendente.
-- `HTTP 401` con `permission denied for table telemetria`: alta la clave, pero falta el **permiso de tabla**. En **SQL Editor** ejecuta:
-  ```sql
-  grant usage on schema public to anon, authenticated;
-  grant select, insert on public.telemetria to anon, authenticated;
-  ```
-  Para comprobarlo: `select grantee, privilege_type from information_schema.role_table_grants where table_schema = 'public' and table_name = 'telemetria' order by grantee, privilege_type;` debe aparecer `anon` con `INSERT` y `SELECT`.
-- `HTTP 401` con `invalid JWT` / `missing sub claim`: sí es problema de clave. Revisa `SUPABASE_KEY` en `config.js` y que `fetch` envíe tanto `apikey` como `Authorization: Bearer ...`.
-- `HTTP 403` con `new row violates row-level security policy`: problema de RLS/políticas. Comprueba que RLS esté activo y que existan `anon_insert_telemetria` y `anon_select_telemetria` **para el rol `anon`**.
-- `HTTP 404`: la URL o la tabla no existen. Verifica el proyecto `ypjkbbvxbstrldytpuws`, el endpoint `/rest/v1/telemetria` y que la tabla se llame exactamente `telemetria` en el esquema `public`.
-- Si el contador no se mueve y el log dice que Supabase tiene marcadores, falta rellenar `config.js` con una clave pública real.
-
-## Entrega
-
-Sube esta carpeta a `/ut3-cloud-dashboard` del repositorio `digitalizacion-daw2-monitor` (<https://github.com/ahernandezalonso/digitalizacion-daw2-monitor/tree/main/ut3-cloud-dashboard>), **sin `config.js` y sin claves secretas**. Este README incluye el diagrama de capas y el esquema de la tabla, y `MEMORIA.md` recoge la arquitectura, el análisis OpEx/CapEx a 3 años y el RGPD. La sección UT3 de Canva se completa aparte con capturas y el botón «Ver código UT3 en GitHub» apuntando a la URL anterior.
